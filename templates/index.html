@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>All Tasks</h2>
+
+{% if tasks %}
+    <div class="task-list">
+    {% for task in tasks %}
+        <div class="task">
+            <div class="task-header">
+                <h3>{{ task[1] }}</h3>
+                <span class="priority">{{ task[3] }}</span>
+            </div>
+
+            <p class="description">
+                {{ task[2] }}
+            </p>
+
+            <div class="buttons">
+                <a href="/edit/{{ task[0] }}" class="edit">Edit</a>
+                <a href="/delete/{{ task[0] }}" class="danger">Delete</a>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No tasks available.</p>
+{% endif %}
+
+{% endblock %}
